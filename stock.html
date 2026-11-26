@@ -8,143 +8,140 @@
 <link rel="stylesheet" href="css/global.css" />
 <link rel="stylesheet" href="css/layout.css" />
 <style>
-  /* Stock page styles · Swarn Jyoti Jewellers */
-/* Summary cards */
-.stock-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.5rem}
-.stock-summary-card{background:#fff;border-radius:var(--radius);padding:1rem 1.2rem;box-shadow:var(--shadow-sm);border:1px solid #eaedf2;border-left:4px solid var(--gold)}
-.stock-summary-card.gold{border-left-color:#D5A63C}
-.stock-summary-card.silver{border-left-color:#8a9bb0}
-.stock-summary-card.value{border-left-color:#28a745}
-.stock-summary-label{font-size:.7rem;text-transform:uppercase;color:#6b7b94;font-weight:700;letter-spacing:.05em;margin-bottom:.3rem}
-.stock-summary-value{font-size:1.25rem;font-weight:800;color:var(--navy);line-height:1.2}
-.stock-summary-sub{font-size:.68rem;color:#8a9bb0;margin-top:3px}
-@media(max-width:1000px){.stock-summary{grid-template-columns:1fr 1fr}}
-@media(max-width:500px){.stock-summary{grid-template-columns:1fr}}
+  /* ── Summary cards ── */
+  .stock-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.5rem}
+  .stock-summary-card{background:#fff;border-radius:var(--radius);padding:1rem 1.2rem;box-shadow:var(--shadow-sm);border:1px solid #eaedf2;border-left:4px solid var(--gold)}
+  .stock-summary-card.gold{border-left-color:#D5A63C}
+  .stock-summary-card.silver{border-left-color:#8a9bb0}
+  .stock-summary-card.net{border-left-color:#1e466e}
+  .stock-summary-label{font-size:.7rem;text-transform:uppercase;color:#6b7b94;font-weight:700;letter-spacing:.05em;margin-bottom:.3rem}
+  .stock-summary-value{font-size:1.25rem;font-weight:800;color:var(--navy);line-height:1.2}
+  .stock-summary-sub{font-size:.68rem;color:#8a9bb0;margin-top:3px}
+  @media(max-width:1000px){.stock-summary{grid-template-columns:1fr 1fr}}
+  @media(max-width:500px){.stock-summary{grid-template-columns:1fr}}
 
-/* Add form — 9 columns: Name, Metal, Carat, Qty, Weight, Rate, Price, Status, Buttons */
-.add-stock-form{display:grid;grid-template-columns:2fr .8fr .85fr .5fr .8fr .75fr .9fr .8fr auto;gap:8px;margin-bottom:1rem;background:var(--soft-grey);padding:1rem 1.2rem;border-radius:var(--radius);border:1px solid #dce2ea;align-items:end}
-.add-stock-form .field{display:flex;flex-direction:column;gap:3px}
-.add-stock-form label{font-size:.62rem;font-weight:700;text-transform:uppercase;color:#6b7b94;letter-spacing:.3px;margin-left:2px;line-height:1.2;min-height:13px;display:flex;justify-content:space-between;align-items:baseline;gap:6px;white-space:nowrap}
-.add-stock-form input,.add-stock-form select,.filter-bar input,.filter-bar select{width:100%;padding:.55rem .65rem;border:1px solid #dce2ea;border-radius:8px;font-family:var(--font-body);font-size:13px;background:#fff;color:var(--navy);box-sizing:border-box}
-.add-stock-form input:focus,.add-stock-form select:focus,.filter-bar input:focus,.filter-bar select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(213,166,60,.15)}
-.rate-preview{font-size:.62rem;line-height:1.2;color:var(--gold);font-weight:700;text-transform:none;letter-spacing:0;flex-shrink:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.btn-add{padding:.55rem 1rem;border:none;border-radius:8px;background:var(--gold);color:var(--navy);font-weight:700;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.15s;align-self:end;height:36px}
-.btn-add:hover{background:#c99830}
-.btn-clear,.filter-btn{padding:.55rem .7rem;border:1px solid #dce2ea;border-radius:8px;background:#fff;color:#6b7b94;font-size:12px;font-weight:600;cursor:pointer;transition:.15s}
-.btn-clear{align-self:end;height:36px}
-.filter-btn{color:var(--navy);display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
-.btn-clear:hover,.filter-btn:hover{border-color:var(--gold);color:var(--gold)}
-@media(max-width:1200px){.add-stock-form{grid-template-columns:1fr 1fr 1fr}}
-@media(max-width:700px){.add-stock-form{grid-template-columns:1fr 1fr}}
-@media(max-width:500px){.add-stock-form{grid-template-columns:1fr}}
+  /* ── Add form ── */
+  .add-stock-form{display:grid;grid-template-columns:2fr .8fr .85fr .5fr .9fr .9fr .9fr auto;gap:8px;margin-bottom:1rem;background:var(--soft-grey);padding:1rem 1.2rem;border-radius:var(--radius);border:1px solid #dce2ea;align-items:end}
+  .add-stock-form .field{display:flex;flex-direction:column;gap:3px}
+  .add-stock-form label{font-size:.62rem;font-weight:700;text-transform:uppercase;color:#6b7b94;letter-spacing:.3px;margin-left:2px;line-height:1.2;min-height:13px;display:flex;justify-content:space-between;align-items:baseline;gap:6px;white-space:nowrap}
+  .add-stock-form input,.add-stock-form select,.filter-bar input,.filter-bar select{width:100%;padding:.55rem .65rem;border:1px solid #dce2ea;border-radius:8px;font-family:var(--font-body);font-size:13px;background:#fff;color:var(--navy);box-sizing:border-box}
+  .add-stock-form input:focus,.add-stock-form select:focus,.filter-bar input:focus,.filter-bar select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(213,166,60,.15)}
+  .weight-preview{font-size:.62rem;line-height:1.2;color:var(--gold);font-weight:700;text-transform:none;letter-spacing:0;flex-shrink:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .btn-add{padding:.55rem 1rem;border:none;border-radius:8px;background:var(--gold);color:var(--navy);font-weight:700;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.15s;align-self:end;height:36px}
+  .btn-add:hover{background:#c99830}
+  .btn-clear,.filter-btn{padding:.55rem .7rem;border:1px solid #dce2ea;border-radius:8px;background:#fff;color:#6b7b94;font-size:12px;font-weight:600;cursor:pointer;transition:.15s}
+  .btn-clear{align-self:end;height:36px}
+  .filter-btn{color:var(--navy);display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+  .btn-clear:hover,.filter-btn:hover{border-color:var(--gold);color:var(--gold)}
+  @media(max-width:1200px){.add-stock-form{grid-template-columns:1fr 1fr 1fr}}
+  @media(max-width:700px){.add-stock-form{grid-template-columns:1fr 1fr}}
+  @media(max-width:500px){.add-stock-form{grid-template-columns:1fr}}
 
-/* Filters */
-.filter-bar{display:grid;grid-template-columns:2fr 1fr 1fr auto auto;gap:8px;margin-bottom:1rem;align-items:center}
-.result-count{font-size:.75rem;color:#6b7b94;margin:-.5rem 0 .6rem 2px;min-height:1em}
-@media(max-width:900px){.filter-bar{grid-template-columns:1fr 1fr}.filter-bar input{grid-column:1/-1}}
-@media(max-width:500px){.filter-bar{grid-template-columns:1fr 1fr}}
+  /* ── Filters ── */
+  .filter-bar{display:grid;grid-template-columns:2fr 1fr 1fr auto auto;gap:8px;margin-bottom:1rem;align-items:center}
+  .result-count{font-size:.75rem;color:#6b7b94;margin:-.5rem 0 .6rem 2px;min-height:1em}
+  @media(max-width:900px){.filter-bar{grid-template-columns:1fr 1fr}.filter-bar input{grid-column:1/-1}}
+  @media(max-width:500px){.filter-bar{grid-template-columns:1fr 1fr}}
 
-/* Badges */
-.badge-gold{background:#FFF2DD;color:#7a5a00;border:1px solid #f2e0b8}
-.badge-silver{background:#eef0f5;color:#4a5568;border:1px solid #d9dde6}
-.badge-status-instock{background:#E4F5E9;color:#1b6b3f}
-.badge-status-reserved{background:#FFF2DD;color:#7a5a00}
-.badge-status-sold{background:#eef0f5;color:#4a5568}
+  /* ── Badges ── */
+  .badge-gold{background:#FFF2DD;color:#7a5a00;border:1px solid #f2e0b8}
+  .badge-silver{background:#eef0f5;color:#4a5568;border:1px solid #d9dde6}
+  .badge-status-instock{background:#E4F5E9;color:#1b6b3f}
+  .badge-status-reserved{background:#FFF2DD;color:#7a5a00}
+  .badge-status-sold{background:#eef0f5;color:#4a5568}
 
-/* Table */
-.table-wrapper{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow-sm);border:1px solid #eaedf2;margin-bottom:5rem;overflow:auto;max-height:68vh}
-table.stock-table{width:100%;min-width:980px;border-collapse:collapse;font-size:.82rem}
-table.stock-table th{position:sticky;top:0;z-index:2;text-align:left;padding:10px;background:var(--soft-grey);font-weight:700;font-size:.65rem;text-transform:uppercase;color:#5d6f88;border-bottom:1px solid #dce2ea;letter-spacing:.03em;white-space:nowrap;user-select:none}
-table.stock-table th[data-sort]{cursor:pointer}
-table.stock-table th[data-sort]:hover{color:var(--navy);background:#e8edf5}
-table.stock-table th .sort-ind{opacity:.3;margin-left:4px;font-size:.6rem}
-table.stock-table th.sort-active .sort-ind{opacity:1;color:var(--gold)}
-table.stock-table td{padding:9px 10px;border-bottom:1px solid #f0f2f5;color:var(--navy);vertical-align:middle}
-table.stock-table tr:hover td{background:var(--warm-white)}
-table.stock-table tr.selected td{background:#FFF9EE}
-table.stock-table tr.is-sold td:not(.cb-cell):not(.actions-cell){opacity:.6}
-table.stock-table .num{text-align:right;white-space:nowrap}
-table.stock-table .actions-cell{text-align:center;white-space:nowrap}
-table.stock-table .cb-cell{text-align:center;width:36px}
-table.stock-table input[type=checkbox]{width:16px;height:16px;cursor:pointer;accent-color:var(--gold)}
-.btn-action{background:transparent;border:none;cursor:pointer;font-size:.95rem;padding:4px 6px;border-radius:4px;transition:.15s;margin:0 1px}
-.btn-view{color:#1e466e}.btn-view:hover{color:var(--gold);background:#FFF9EE}
-.btn-edit-stock{color:#D5A63C}.btn-edit-stock:hover{color:#b5892a;background:#FFF9EE}
-.btn-toggle-sold{color:#7a4fbf}.btn-toggle-sold:hover{color:#5a33a3;background:#EDEBFA}
-.btn-dup{color:#6b7b94}.btn-dup:hover{color:var(--navy);background:#eef0f5}
-.btn-delete-stock{color:#dc3545}.btn-delete-stock:hover{color:#a71d2a;background:#FEF2F2}
-.empty-state{text-align:center;padding:3rem 1rem;color:#8a9bb0}
-.empty-state i{font-size:2.5rem;color:#dce2ea;display:block;margin-bottom:12px}
-.empty-state p{margin:0 0 6px;font-size:.95rem;color:#6b7b94}
-.empty-state small{font-size:.8rem}
+  /* ── Table ── */
+  .table-wrapper{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow-sm);border:1px solid #eaedf2;margin-bottom:5rem;overflow:auto;max-height:68vh}
+  table.stock-table{width:100%;min-width:900px;border-collapse:collapse;font-size:.82rem}
+  table.stock-table th{position:sticky;top:0;z-index:2;text-align:left;padding:10px;background:var(--soft-grey);font-weight:700;font-size:.65rem;text-transform:uppercase;color:#5d6f88;border-bottom:1px solid #dce2ea;letter-spacing:.03em;white-space:nowrap;user-select:none}
+  table.stock-table th[data-sort]{cursor:pointer}
+  table.stock-table th[data-sort]:hover{color:var(--navy);background:#e8edf5}
+  table.stock-table th .sort-ind{opacity:.3;margin-left:4px;font-size:.6rem}
+  table.stock-table th.sort-active .sort-ind{opacity:1;color:var(--gold)}
+  table.stock-table td{padding:9px 10px;border-bottom:1px solid #f0f2f5;color:var(--navy);vertical-align:middle}
+  table.stock-table tr:hover td{background:var(--warm-white)}
+  table.stock-table tr.selected td{background:#FFF9EE}
+  table.stock-table tr.is-sold td:not(.cb-cell):not(.actions-cell){opacity:.6}
+  table.stock-table .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  table.stock-table .actions-cell{text-align:center;white-space:nowrap}
+  table.stock-table .cb-cell{text-align:center;width:36px}
+  table.stock-table input[type=checkbox]{width:16px;height:16px;cursor:pointer;accent-color:var(--gold)}
+  .btn-action{background:transparent;border:none;cursor:pointer;font-size:.95rem;padding:4px 6px;border-radius:4px;transition:.15s;margin:0 1px}
+  .btn-view{color:#1e466e}.btn-view:hover{color:var(--gold);background:#FFF9EE}
+  .btn-edit-stock{color:#D5A63C}.btn-edit-stock:hover{color:#b5892a;background:#FFF9EE}
+  .btn-toggle-sold{color:#7a4fbf}.btn-toggle-sold:hover{color:#5a33a3;background:#EDEBFA}
+  .btn-dup{color:#6b7b94}.btn-dup:hover{color:var(--navy);background:#eef0f5}
+  .btn-delete-stock{color:#dc3545}.btn-delete-stock:hover{color:#a71d2a;background:#FEF2F2}
+  .empty-state{text-align:center;padding:3rem 1rem;color:#8a9bb0}
+  .empty-state i{font-size:2.5rem;color:#dce2ea;display:block;margin-bottom:12px}
+  .empty-state p{margin:0 0 6px;font-size:.95rem;color:#6b7b94}
+  .empty-state small{font-size:.8rem}
 
-/* Bulk bar */
-.bulk-bar{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--navy);color:#fff;padding:10px 16px;border-radius:12px;box-shadow:0 8px 24px rgba(16,36,64,.35);display:flex;align-items:center;gap:10px;z-index:500;transition:transform .25s ease;font-size:.85rem}
-.bulk-bar.visible{transform:translateX(-50%) translateY(0)}
-.bulk-bar .bulk-count{font-weight:700;color:var(--gold)}
-.bulk-bar button{padding:6px 12px;border:1px solid rgba(255,255,255,.2);border-radius:6px;background:rgba(255,255,255,.1);color:#fff;font-size:.78rem;font-weight:600;cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:5px}
-.bulk-bar button:hover{background:rgba(255,255,255,.2)}
-.bulk-bar button.danger{background:rgba(220,53,69,.25);border-color:rgba(220,53,69,.5)}
-.bulk-bar button.danger:hover{background:#dc3545}
+  /* ── Bulk bar ── */
+  .bulk-bar{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--navy);color:#fff;padding:10px 16px;border-radius:12px;box-shadow:0 8px 24px rgba(16,36,64,.35);display:flex;align-items:center;gap:10px;z-index:500;transition:transform .25s ease;font-size:.85rem}
+  .bulk-bar.visible{transform:translateX(-50%) translateY(0)}
+  .bulk-bar .bulk-count{font-weight:700;color:var(--gold)}
+  .bulk-bar button{padding:6px 12px;border:1px solid rgba(255,255,255,.2);border-radius:6px;background:rgba(255,255,255,.1);color:#fff;font-size:.78rem;font-weight:600;cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:5px}
+  .bulk-bar button:hover{background:rgba(255,255,255,.2)}
+  .bulk-bar button.danger{background:rgba(220,53,69,.25);border-color:rgba(220,53,69,.5)}
+  .bulk-bar button.danger:hover{background:#dc3545}
 
-/* Modals */
-.modal-overlay{position:fixed;inset:0;background:rgba(16,36,64,.7);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:9999;padding:20px;box-sizing:border-box}
-.modal-overlay.active{display:flex}
-.modal-box{background:#fff;width:100%;max-width:500px;border-radius:var(--radius);padding:1.8rem 2rem;border-top:5px solid var(--gold);box-shadow:0 20px 40px rgba(0,0,0,.3);max-height:92vh;overflow-y:auto}
-.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem}
-.modal-title{font-size:1.15rem;font-weight:700;color:var(--navy);margin:0}
-.modal-close{background:none;border:none;font-size:1.5rem;color:#6b7b94;cursor:pointer;line-height:1}
-.form-group{margin-bottom:.9rem}
-.form-group label{display:block;font-size:.7rem;font-weight:700;text-transform:uppercase;color:#5d6f88;letter-spacing:.3px;margin-bottom:5px}
-.form-control{width:100%;padding:10px 12px;border:1px solid #dce2ea;border-radius:8px;font-family:var(--font-body);font-size:13px;color:var(--navy);background:#fff;box-sizing:border-box}
-.form-control:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(213,166,60,.12)}
-.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.form-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1rem}
-.detail-item{padding:8px 10px;background:var(--soft-grey);border-radius:8px}
-.detail-item-label{font-size:.62rem;font-weight:700;text-transform:uppercase;color:#6b7b94;margin-bottom:2px;letter-spacing:.3px}
-.detail-item-value{font-size:.9rem;font-weight:700;color:var(--navy);word-break:break-word}
-.detail-header{display:flex;align-items:center;gap:10px;padding-bottom:.8rem;margin-bottom:1rem;border-bottom:1px solid #eaedf2}
-.detail-header-icon{width:40px;height:40px;border-radius:10px;background:var(--pastel-champagne);display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--gold);flex-shrink:0}
-.detail-header-name{font-size:1.1rem;font-weight:700;color:var(--navy);margin:0}
-.detail-header-sub{font-size:.75rem;color:#8a9bb0;margin-top:2px}
-.modal-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:1rem}
-.modal-actions button{padding:8px 14px;border-radius:8px;border:1px solid #dce2ea;background:#fff;color:var(--navy);font-size:.8rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:.15s;flex:1;min-width:90px;justify-content:center}
-.modal-actions button:hover{border-color:var(--gold);color:var(--gold)}
-.modal-actions button.danger{border-color:#dc3545;color:#dc3545}
-.modal-actions button.danger:hover{background:#dc3545;color:#fff}
-.modal-actions button.primary{background:var(--gold);color:var(--navy);border-color:var(--gold)}
-.modal-actions button.primary:hover{background:#c99830}
+  /* ── Modals ── */
+  .modal-overlay{position:fixed;inset:0;background:rgba(16,36,64,.7);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:9999;padding:20px;box-sizing:border-box}
+  .modal-overlay.active{display:flex}
+  .modal-box{background:#fff;width:100%;max-width:500px;border-radius:var(--radius);padding:1.8rem 2rem;border-top:5px solid var(--gold);box-shadow:0 20px 40px rgba(0,0,0,.3);max-height:92vh;overflow-y:auto}
+  .modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem}
+  .modal-title{font-size:1.15rem;font-weight:700;color:var(--navy);margin:0}
+  .modal-close{background:none;border:none;font-size:1.5rem;color:#6b7b94;cursor:pointer;line-height:1}
+  .form-group{margin-bottom:.9rem}
+  .form-group label{display:block;font-size:.7rem;font-weight:700;text-transform:uppercase;color:#5d6f88;letter-spacing:.3px;margin-bottom:5px}
+  .form-control{width:100%;padding:10px 12px;border:1px solid #dce2ea;border-radius:8px;font-family:var(--font-body);font-size:13px;color:var(--navy);background:#fff;box-sizing:border-box}
+  .form-control:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(213,166,60,.12)}
+  .form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1rem}
+  .detail-item{padding:8px 10px;background:var(--soft-grey);border-radius:8px}
+  .detail-item-label{font-size:.62rem;font-weight:700;text-transform:uppercase;color:#6b7b94;margin-bottom:2px;letter-spacing:.3px}
+  .detail-item-value{font-size:.9rem;font-weight:700;color:var(--navy);word-break:break-word}
+  .detail-header{display:flex;align-items:center;gap:10px;padding-bottom:.8rem;margin-bottom:1rem;border-bottom:1px solid #eaedf2}
+  .detail-header-icon{width:40px;height:40px;border-radius:10px;background:var(--pastel-champagne);display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--gold);flex-shrink:0}
+  .detail-header-name{font-size:1.1rem;font-weight:700;color:var(--navy);margin:0}
+  .detail-header-sub{font-size:.75rem;color:#8a9bb0;margin-top:2px}
+  .modal-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:1rem}
+  .modal-actions button{padding:8px 14px;border-radius:8px;border:1px solid #dce2ea;background:#fff;color:var(--navy);font-size:.8rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:.15s;flex:1;min-width:90px;justify-content:center}
+  .modal-actions button:hover{border-color:var(--gold);color:var(--gold)}
+  .modal-actions button.danger{border-color:#dc3545;color:#dc3545}
+  .modal-actions button.danger:hover{background:#dc3545;color:#fff}
+  .modal-actions button.primary{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+  .modal-actions button.primary:hover{background:#c99830}
 
-/* Print */
-.print-header{display:none}
-@media print{
-@page{size:A4 landscape;margin:10mm}
-body *{visibility:hidden}
-.print-area,.print-area *{visibility:visible}
-.print-area{display:block!important;position:absolute;left:0;top:0;width:100%;font-family:'Poppins',sans-serif}
-.print-header{display:block!important;text-align:center;margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid #102440}
-.print-header h1{font-family:'Playfair Display',serif;font-size:15pt;margin:0 0 3px;color:#102440}
-.print-header .addr{font-size:8.5pt;color:#555}
-.print-header .doc-title{font-size:11pt;font-weight:700;margin-top:6px;color:#102440;letter-spacing:1px}
-.print-meta{font-size:8pt;color:#666;text-align:right;margin-bottom:6px}
-.print-table{width:100%;border-collapse:collapse;font-size:8pt}
-.print-table th{background:#eaeaea;padding:4px 6px;border:1px solid #333;text-align:left;font-size:7.5pt;text-transform:uppercase}
-.print-table td{padding:4px 6px;border:1px solid #666}
-.print-table .num{text-align:right}
-.print-table thead{display:table-header-group}
-.print-table tr{page-break-inside:avoid}
-.print-footer{margin-top:10px;font-size:8pt;text-align:center;color:#888}
-.print-totals{font-size:9pt;font-weight:700;text-align:right;margin-top:6px}
-}
+  /* ── Print ── */
+  .print-header{display:none}
+  @media print{
+    @page{size:A4 landscape;margin:10mm}
+    body *{visibility:hidden}
+    .print-area,.print-area *{visibility:visible}
+    .print-area{display:block!important;position:absolute;left:0;top:0;width:100%;font-family:'Poppins',sans-serif}
+    .print-header{display:block!important;text-align:center;margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid #102440}
+    .print-header h1{font-family:'Playfair Display',serif;font-size:15pt;margin:0 0 3px;color:#102440}
+    .print-header .addr{font-size:8.5pt;color:#555}
+    .print-header .doc-title{font-size:11pt;font-weight:700;margin-top:6px;color:#102440;letter-spacing:1px}
+    .print-meta{font-size:8pt;color:#666;text-align:right;margin-bottom:6px}
+    .print-table{width:100%;border-collapse:collapse;font-size:8pt}
+    .print-table th{background:#eaeaea;padding:4px 6px;border:1px solid #333;text-align:left;font-size:7.5pt;text-transform:uppercase}
+    .print-table td{padding:4px 6px;border:1px solid #666}
+    .print-table .num{text-align:right}
+    .print-table thead{display:table-header-group}
+    .print-table tr{page-break-inside:avoid}
+    .print-footer{margin-top:10px;font-size:8pt;text-align:center;color:#888}
+    .print-totals{font-size:9pt;font-weight:700;text-align:right;margin-top:6px}
+  }
 
-/* Polish */
-:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.btn-action:focus-visible,.modal-close:focus-visible{border-radius:6px}
-table.stock-table tbody tr{transition:background .12s}
-.bulk-bar{max-width:calc(100vw - 24px);flex-wrap:wrap;justify-content:center}
-@media(max-width:600px){.modal-box{padding:1.3rem 1.1rem}.form-row-2,.form-row-3,.detail-grid{grid-template-columns:1fr}.detail-item[style]{grid-column:auto!important}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .btn-action:focus-visible,.modal-close:focus-visible{border-radius:6px}
+  table.stock-table tbody tr{transition:background .12s}
+  .bulk-bar{max-width:calc(100vw - 24px);flex-wrap:wrap;justify-content:center}
+  @media(max-width:600px){.modal-box{padding:1.3rem 1.1rem}.form-row-2,.detail-grid{grid-template-columns:1fr}.detail-item[style]{grid-column:auto!important}}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -186,28 +183,42 @@ table.stock-table tbody tr{transition:background .12s}
         <p class="stock-summary-value" id="sum-silver">0.000 g</p>
         <p class="stock-summary-sub" id="sum-silver-sub">0 pcs</p>
       </div>
-      <div class="stock-summary-card value">
-        <p class="stock-summary-label">Stock Value (unsold)</p>
-        <p class="stock-summary-value" id="sum-value">₹0</p>
-        <p class="stock-summary-sub" id="sum-value-sub">Avg ₹0/g</p>
+      <div class="stock-summary-card net">
+        <p class="stock-summary-label">Net Weight (unsold)</p>
+        <p class="stock-summary-value" id="sum-net">0.000 g</p>
+        <p class="stock-summary-sub" id="sum-net-sub">Avg 0.000 g/pc</p>
       </div>
     </div>
 
     <div class="add-stock-form" id="add-form">
-      <div class="field"><label for="stk-name">Item Name *</label><input type="text" id="stk-name" placeholder="e.g. Gold Ring" /></div>
-      <div class="field"><label for="stk-metal">Metal</label>
-        <select id="stk-metal"><option value="Gold">Gold</option><option value="Silver">Silver</option></select></div>
-      <div class="field"><label for="stk-carat">Carat / Purity</label><select id="stk-carat"></select></div>
-      <div class="field"><label for="stk-qty">Qty</label>
-        <input type="number" id="stk-qty" placeholder="1" step="1" min="1" value="1" /></div>
-      <div class="field"><label for="stk-weight">Weight/pc (g) *</label>
-        <input type="number" id="stk-weight" placeholder="0.000" step="0.001" min="0" /></div>
-      <div class="field"><label for="stk-rate">Rate/g (₹)</label>
-        <input type="number" id="stk-rate" placeholder="0" step="0.01" min="0" /></div>
-      <div class="field"><label for="stk-price"><span>Price/pc (₹) *</span><span class="rate-preview" id="rate-preview"></span></label>
-        <input type="number" id="stk-price" placeholder="0" step="1" min="0" /></div>
-      <div class="field"><label for="stk-status">Status</label>
-        <select id="stk-status"><option>In Stock</option><option>Reserved</option><option>Sold</option></select></div>
+      <div class="field">
+        <label for="stk-name">Item Name *</label>
+        <input type="text" id="stk-name" placeholder="e.g. Gold Ring" />
+      </div>
+      <div class="field">
+        <label for="stk-metal">Metal</label>
+        <select id="stk-metal"><option value="Gold">Gold</option><option value="Silver">Silver</option></select>
+      </div>
+      <div class="field">
+        <label for="stk-carat">Purity</label>
+        <select id="stk-carat"></select>
+      </div>
+      <div class="field">
+        <label for="stk-qty">Qty</label>
+        <input type="number" id="stk-qty" placeholder="1" step="1" min="1" value="1" />
+      </div>
+      <div class="field">
+        <label for="stk-weight"><span>Gross Wt/pc (g) *</span><span class="weight-preview" id="weight-preview"></span></label>
+        <input type="number" id="stk-weight" placeholder="0.000" step="0.001" min="0" />
+      </div>
+      <div class="field">
+        <label for="stk-stone">Stone Wt/pc (g)</label>
+        <input type="number" id="stk-stone" placeholder="0.000" step="0.001" min="0" />
+      </div>
+      <div class="field">
+        <label for="stk-status">Status</label>
+        <select id="stk-status"><option>In Stock</option><option>Reserved</option><option>Sold</option></select>
+      </div>
       <div style="display:flex;gap:6px;">
         <button class="btn-add" id="btn-save-stock"><i class="fas fa-plus"></i> Add</button>
         <button class="btn-clear" id="btn-clear-form" title="Clear form" aria-label="Clear form"><i class="fas fa-times"></i></button>
@@ -232,12 +243,12 @@ table.stock-table tbody tr{transition:background .12s}
           <tr>
             <th class="cb-cell"><input type="checkbox" id="select-all" aria-label="Select all visible" /></th>
             <th data-sort="item">Item Name <span class="sort-ind">⇅</span></th>
-            <th data-sort="qty" style="text-align:center;">Qty <span class="sort-ind">⇅</span></th>
             <th data-sort="metal">Metal <span class="sort-ind">⇅</span></th>
-            <th data-sort="carat">Carat <span class="sort-ind">⇅</span></th>
-            <th data-sort="weight" style="text-align:right;">Weight/pc (g) <span class="sort-ind">⇅</span></th>
-            <th data-sort="rate" style="text-align:right;">Rate/g <span class="sort-ind">⇅</span></th>
-            <th data-sort="price" style="text-align:right;">Price/pc (₹) <span class="sort-ind">⇅</span></th>
+            <th data-sort="carat">Purity <span class="sort-ind">⇅</span></th>
+            <th data-sort="qty" style="text-align:center;">Qty <span class="sort-ind">⇅</span></th>
+            <th data-sort="weight" style="text-align:right;">Gross Wt/pc <span class="sort-ind">⇅</span></th>
+            <th data-sort="stone" style="text-align:right;">Stone Wt/pc <span class="sort-ind">⇅</span></th>
+            <th data-sort="net" style="text-align:right;">Net Wt/pc <span class="sort-ind">⇅</span></th>
             <th data-sort="status">Status <span class="sort-ind">⇅</span></th>
             <th style="text-align:center;cursor:default;">Actions</th>
           </tr>
@@ -267,7 +278,7 @@ table.stock-table tbody tr{transition:background .12s}
     <div class="form-row-2">
       <div class="form-group"><label>Metal</label>
         <select id="edit-metal" class="form-control"><option value="Gold">Gold</option><option value="Silver">Silver</option></select></div>
-      <div class="form-group"><label>Carat / Purity</label>
+      <div class="form-group"><label>Purity</label>
         <input type="text" id="edit-carat" class="form-control" list="edit-carat-list" placeholder="e.g. 22K or 999" />
         <datalist id="edit-carat-list"></datalist></div>
     </div>
@@ -276,10 +287,9 @@ table.stock-table tbody tr{transition:background .12s}
       <div class="form-group"><label>Status</label>
         <select id="edit-status" class="form-control"><option>In Stock</option><option>Reserved</option><option>Sold</option></select></div>
     </div>
-    <div class="form-row-3">
-      <div class="form-group"><label>Weight/pc (g) *</label><input type="number" id="edit-weight" class="form-control" step="0.001" min="0" /></div>
-      <div class="form-group"><label>Rate/g (₹)</label><input type="number" id="edit-rate" class="form-control" step="0.01" min="0" /></div>
-      <div class="form-group"><label>Price/pc (₹) *</label><input type="number" id="edit-price" class="form-control" step="1" min="0" /></div>
+    <div class="form-row-2">
+      <div class="form-group"><label>Gross Wt/pc (g) *</label><input type="number" id="edit-weight" class="form-control" step="0.001" min="0" /></div>
+      <div class="form-group"><label>Stone Wt/pc (g)</label><input type="number" id="edit-stone" class="form-control" step="0.001" min="0" /></div>
     </div>
     <button class="btn-gold" style="width:100%;margin-top:.4rem;" onclick="saveStockEdit()"><i class="fas fa-save"></i> Save Changes</button>
   </div>
@@ -305,10 +315,15 @@ table.stock-table tbody tr{transition:background .12s}
   <div class="print-meta">Printed: <span id="print-date"></span></div>
   <table class="print-table" id="print-table">
     <thead><tr>
-      <th style="width:4%;">#</th><th style="width:24%;">Item</th><th style="width:6%;" class="num">Qty</th>
-      <th style="width:9%;">Metal</th><th style="width:8%;">Carat</th>
-      <th style="width:11%;" class="num">Total Wt</th><th style="width:11%;" class="num">Rate/g</th>
-      <th style="width:13%;" class="num">Total Price</th><th style="width:10%;">Status</th>
+      <th style="width:4%;">#</th>
+      <th style="width:24%;">Item</th>
+      <th style="width:6%;" class="num">Qty</th>
+      <th style="width:10%;">Metal</th>
+      <th style="width:8%;">Purity</th>
+      <th style="width:12%;" class="num">Gross Wt/pc</th>
+      <th style="width:10%;" class="num">Stone Wt/pc</th>
+      <th style="width:12%;" class="num">Net Wt/pc</th>
+      <th style="width:14%;">Status</th>
     </tr></thead>
     <tbody></tbody>
   </table>
@@ -328,11 +343,11 @@ let sortColumn = null, sortDirection = 'asc';
 const $ = id => document.getElementById(id);
 const escapeHtml = s => s == null ? '' : String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const toNum = (v, d = 0) => { const n = parseFloat(v); return isFinite(n) ? n : d; };
-const fmt = n => '₹' + Math.round(toNum(n)).toLocaleString('en-IN');
-const fmtRate = n => { const x = toNum(n); if (x <= 0) return ''; return String(Math.round(x * 100) / 100); };
-const newId = () => `STK-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
-const rateOf = it => { const w = toNum(it.weight); return w > 0 ? toNum(it.price) / w : 0; };
 const qtyOf = it => { const q = parseInt(it.qty, 10); return isFinite(q) && q >= 1 ? q : 1; };
+const grossWt = it => toNum(it.weight);
+const stoneWt = it => toNum(it.stoneWt);
+const netWt = it => Math.max(0, grossWt(it) - stoneWt(it));
+const newId = () => `STK-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
 const statusClass = s => s === 'Sold' ? 'badge-status-sold' : s === 'Reserved' ? 'badge-status-reserved' : 'badge-status-instock';
 const getItems = () => DB.getData().stock || [];
 const visibleRows = () => Array.from(document.querySelectorAll('#stock-body tr[data-id]')).filter(r => r.style.display !== 'none');
@@ -345,11 +360,12 @@ function ensureIds() {
     if (!it.id) { it.id = newId(); changed = true; }
     if (it.status === undefined) { it.status = 'In Stock'; changed = true; }
     if (it.qty === undefined || it.qty === null || it.qty === '') { it.qty = 1; changed = true; }
+    if (it.stoneWt === undefined || it.stoneWt === null || it.stoneWt === '') { it.stoneWt = 0; changed = true; }
+    if (it.weight === undefined) { it.weight = 0; changed = true; }
   });
   if (changed) DB.saveData(data);
 }
 
-/* Mutate stock inside one read/save cycle */
 function updateStock(fn) {
   const data = DB.getData();
   data.stock = data.stock || [];
@@ -357,8 +373,7 @@ function updateStock(fn) {
   DB.saveData(data);
 }
 
-/* DB.addStock whitelists fields, so qty would be dropped.
-   Insert via DB, then re-apply qty through DB.saveData — same layer, second pass. */
+/* Ensure qty + stoneWt survive DB.addStock's field whitelist */
 function addStockRecord(payload) {
   const before = new Set(getItems().map(i => i.id));
   if (typeof DB.addStock === 'function') DB.addStock(payload);
@@ -371,7 +386,10 @@ function addStockRecord(payload) {
   let created = null;
   updateStock(stock => {
     created = stock.find(i => !before.has(i.id)) || null;
-    if (created && payload.qty != null) created.qty = payload.qty;
+    if (created) {
+      if (payload.qty != null) created.qty = payload.qty;
+      if (payload.stoneWt != null) created.stoneWt = payload.stoneWt;
+    }
   });
   return created;
 }
@@ -381,71 +399,27 @@ function confirmThen(title, msg, onYes) {
   else if (confirm(title + '\n' + msg)) onYes();
 }
 
-/* ── Rate lookup from Settings ── */
-function getRateForMetalCarat(metal, carat) {
-  try {
-    const settings = DB.getData().settings || {};
-    const rc = settings.rateConfig || {};
-    if (metal === 'Gold') return Number((rc.goldOrnaments || {})[carat]) || 0;
-    if (carat === '999') return Number(rc.silver999?.rate) || 0;
-    if (carat === '925') return Number(rc.silverOrnaments?.tunch?.['92.5']?.rate) || 0;
-    if (carat === '800') return Number(rc.silverOrnaments?.tunch?.['80']?.rate) || 0;
-    return 0;
-  } catch (e) { return 0; }
-}
-
-/* ── Add form — bidirectional weight ⇄ rate ⇄ price sync ── */
+/* ── Add form ── */
 function onAddMetalChange() {
   const metal = $('stk-metal').value;
   const def = metal === 'Gold' ? 1 : 0;
   $('stk-carat').innerHTML = CARATS[metal].map((c, i) => `<option value="${c}"${i === def ? ' selected' : ''}>${c}</option>`).join('');
-  fillAddRate();
-}
-
-function fillAddRate() {
-  const r = getRateForMetalCarat($('stk-metal').value, $('stk-carat').value);
-  $('stk-rate').value = r > 0 ? r : '';
-  const w = toNum($('stk-weight').value);
-  if (w > 0 && r > 0) $('stk-price').value = Math.round(w * r);
-  updateQtyPreview();
-}
-
-function onAddRateInput() {
-  const w = toNum($('stk-weight').value);
-  const r = toNum($('stk-rate').value);
-  if (w > 0 && r > 0) $('stk-price').value = Math.round(w * r);
-  updateQtyPreview();
-}
-
-function onAddWeightInput() {
-  const w = toNum($('stk-weight').value);
-  const r = toNum($('stk-rate').value);
-  const p = toNum($('stk-price').value);
-  if (w > 0) {
-    if (r > 0) $('stk-price').value = Math.round(w * r);
-    else if (p > 0) $('stk-rate').value = fmtRate(p / w);
-  }
-  updateQtyPreview();
-}
-
-function onAddPriceInput() {
-  const w = toNum($('stk-weight').value);
-  const p = toNum($('stk-price').value);
-  if (w > 0 && p > 0) $('stk-rate').value = fmtRate(p / w);
-  updateQtyPreview();
 }
 
 function updateQtyPreview() {
   const qty = parseInt($('stk-qty').value, 10) || 1;
-  const p = toNum($('stk-price').value);
-  $('rate-preview').innerText = (qty > 1 && p > 0) ? `×${qty} = ${fmt(p * qty)}` : '';
+  const gw = toNum($('stk-weight').value);
+  const sw = toNum($('stk-stone').value);
+  const nw = Math.max(0, gw - sw);
+  const previewEl = $('weight-preview');
+  if (previewEl) previewEl.innerText = (qty > 1 && nw > 0) ? `×${qty} = ${(nw * qty).toFixed(3)} g` : '';
 }
 
 function clearAddForm() {
-  ['stk-name', 'stk-weight', 'stk-price'].forEach(id => $(id).value = '');
+  ['stk-name', 'stk-weight', 'stk-stone'].forEach(id => $(id).value = '');
   $('stk-qty').value = '1';
   $('stk-metal').value = 'Gold';
-  onAddMetalChange();          // rebuilds carats and re-fills rate from settings
+  onAddMetalChange();
   $('stk-status').value = 'In Stock';
   updateQtyPreview();
   $('stk-name').focus();
@@ -454,18 +428,24 @@ function clearAddForm() {
 function addStock() {
   const name = $('stk-name').value.trim();
   const qty = parseInt($('stk-qty').value, 10);
-  const weight = parseFloat($('stk-weight').value);
-  const price = parseFloat($('stk-price').value);
+  const gw = parseFloat($('stk-weight').value);
+  const sw = parseFloat($('stk-stone').value) || 0;
   if (!name) return showAlert('Please enter the item name.', 'error');
   if (isNaN(qty) || qty < 1) return showAlert('Quantity must be at least 1.', 'error');
-  if (isNaN(weight) || weight <= 0) return showAlert('Weight must be greater than zero.', 'error');
-  if (isNaN(price) || price <= 0) return showAlert('Price must be greater than zero.', 'error');
+  if (isNaN(gw) || gw <= 0) return showAlert('Gross weight must be greater than zero.', 'error');
+  if (sw < 0) return showAlert('Stone weight cannot be negative.', 'error');
+  if (sw > gw) return showAlert('Stone weight cannot exceed gross weight.', 'error');
 
   let created;
   try {
     created = addStockRecord({
-      item: name, metal: $('stk-metal').value, carat: $('stk-carat').value || '-',
-      qty: qty, weight: String(weight), price: String(price), status: $('stk-status').value
+      item: name,
+      metal: $('stk-metal').value,
+      carat: $('stk-carat').value || '-',
+      qty: qty,
+      weight: String(gw),
+      stoneWt: String(sw),
+      status: $('stk-status').value
     });
   } catch (err) { return showAlert('Failed to add item: ' + (err.message || err), 'error'); }
 
@@ -477,11 +457,11 @@ function addStock() {
   showAlert(`Item added successfully (${qty} pc${qty === 1 ? '' : 's'}).`, 'success');
 }
 
-/* ── Summary (unsold items only, totals × qty) ── */
+/* ── Summary (unsold items only, uses NET weight) ── */
 function renderSummary() {
   const items = getItems();
   let goldWt = 0, goldPcs = 0, silverWt = 0, silverPcs = 0;
-  let value = 0, weight = 0;
+  let netWeightTotal = 0, availPcs = 0;
   let availQty = 0, reservedQty = 0, soldQty = 0, totalQty = 0;
 
   items.forEach(it => {
@@ -490,9 +470,9 @@ function renderSummary() {
     totalQty += qty;
     if (st === 'Sold') { soldQty += qty; return; }
     if (st === 'Reserved') reservedQty += qty; else availQty += qty;
-    const w = toNum(it.weight) * qty;
-    const p = toNum(it.price) * qty;
-    value += p; weight += w;
+    availPcs += qty;
+    const w = netWt(it) * qty;
+    netWeightTotal += w;
     if ((it.metal || 'Gold') === 'Gold') { goldWt += w; goldPcs += qty; }
     else { silverWt += w; silverPcs += qty; }
   });
@@ -504,20 +484,20 @@ function renderSummary() {
   $('sum-gold-sub').innerText = pcs(goldPcs);
   $('sum-silver').innerText = silverWt.toFixed(3) + ' g';
   $('sum-silver-sub').innerText = pcs(silverPcs);
-  $('sum-value').innerText = fmt(value);
-  $('sum-value-sub').innerText = 'Avg ' + fmt(weight > 0 ? value / weight : 0) + '/g';
+  $('sum-net').innerText = netWeightTotal.toFixed(3) + ' g';
+  $('sum-net-sub').innerText = availPcs > 0 ? 'Avg ' + (netWeightTotal / availPcs).toFixed(3) + ' g/pc' : 'No unsold items';
 }
 
 /* ── Table ── */
 function getSortValue(it, col) {
   switch (col) {
     case 'item':   return String(it.item || '').toLowerCase();
-    case 'qty':    return qtyOf(it);
     case 'metal':  return String(it.metal || 'Gold').toLowerCase();
     case 'carat':  return String(it.carat || '-').toLowerCase();
-    case 'weight': return toNum(it.weight);
-    case 'rate':   return rateOf(it);
-    case 'price':  return toNum(it.price);
+    case 'qty':    return qtyOf(it);
+    case 'weight': return grossWt(it);
+    case 'stone':  return stoneWt(it);
+    case 'net':    return netWt(it);
     case 'status': return String(it.status || 'In Stock').toLowerCase();
     default:       return 0;
   }
@@ -546,26 +526,28 @@ function renderStock() {
       const va = getSortValue(a, sortColumn), vb = getSortValue(b, sortColumn);
       return va < vb ? (sortDirection === 'asc' ? -1 : 1) : va > vb ? (sortDirection === 'asc' ? 1 : -1) : 0;
     });
-  } else display.reverse(); // newest first
+  } else display.reverse();
 
   tbody.innerHTML = display.map(item => {
     const id = escapeHtml(item.id);
     const metal = item.metal || 'Gold';
     const carat = item.carat && item.carat !== '-' ? item.carat : '—';
     const qty = qtyOf(item);
-    const wt = toNum(item.weight), price = toNum(item.price), rate = rateOf(item);
+    const gw = grossWt(item);
+    const sw = stoneWt(item);
+    const nw = netWt(item);
     const status = item.status || 'In Stock';
     const checked = selectedIds.has(item.id);
     return `
       <tr data-id="${id}" data-metal="${escapeHtml(metal)}" data-status="${escapeHtml(status)}" class="${checked ? 'selected ' : ''}${status === 'Sold' ? 'is-sold' : ''}">
         <td class="cb-cell"><input type="checkbox" data-act="select" aria-label="Select item" ${checked ? 'checked' : ''} /></td>
         <td style="font-weight:600;">${escapeHtml(item.item)}</td>
-        <td style="text-align:center;font-weight:700;">${qty}</td>
         <td><span class="badge ${metal === 'Gold' ? 'badge-gold' : 'badge-silver'}">${escapeHtml(metal)}</span></td>
         <td>${escapeHtml(carat)}</td>
-        <td class="num">${wt.toFixed(3)} g</td>
-        <td class="num">${rate > 0 ? fmt(rate) : '—'}</td>
-        <td class="num" style="font-weight:700;">${fmt(price)}</td>
+        <td style="text-align:center;font-weight:700;">${qty}</td>
+        <td class="num">${gw.toFixed(3)} g</td>
+        <td class="num">${sw > 0 ? sw.toFixed(3) + ' g' : '—'}</td>
+        <td class="num" style="font-weight:700;">${nw.toFixed(3)} g</td>
         <td><span class="badge ${statusClass(status)}">${escapeHtml(status)}</span></td>
         <td class="actions-cell">
           <button class="btn-action btn-view" data-act="view" title="View" aria-label="View"><i class="fas fa-eye"></i></button>
@@ -686,10 +668,8 @@ window.editStock = function (id) {
   onEditMetalChange();
   $('edit-carat').value = (item.carat && item.carat !== '-') ? item.carat : '';
   $('edit-qty').value = qtyOf(item);
-  const w = toNum(item.weight), p = toNum(item.price);
-  $('edit-weight').value = item.weight || '';
-  $('edit-price').value = item.price || '';
-  $('edit-rate').value = (w > 0 && p > 0) ? fmtRate(p / w) : '';
+  $('edit-weight').value = grossWt(item) || '';
+  $('edit-stone').value = stoneWt(item) || '';
   $('edit-status').value = item.status || 'In Stock';
   $('edit-modal').classList.add('active');
   $('edit-name').focus();
@@ -699,35 +679,20 @@ function onEditMetalChange() {
   $('edit-carat-list').innerHTML = CARATS[$('edit-metal').value].map(c => `<option value="${c}"></option>`).join('');
 }
 
-function onEditRateInput() {
-  const w = toNum($('edit-weight').value), r = toNum($('edit-rate').value);
-  if (w > 0 && r > 0) $('edit-price').value = Math.round(w * r);
-}
-function onEditWeightInput() {
-  const w = toNum($('edit-weight').value), r = toNum($('edit-rate').value), p = toNum($('edit-price').value);
-  if (w > 0) {
-    if (r > 0) $('edit-price').value = Math.round(w * r);
-    else if (p > 0) $('edit-rate').value = fmtRate(p / w);
-  }
-}
-function onEditPriceInput() {
-  const w = toNum($('edit-weight').value), p = toNum($('edit-price').value);
-  if (w > 0 && p > 0) $('edit-rate').value = fmtRate(p / w);
-}
-
 window.closeEditModal = () => $('edit-modal').classList.remove('active');
 
 window.saveStockEdit = function () {
   const id = $('edit-id').value;
   const name = $('edit-name').value.trim();
   const qty = parseInt($('edit-qty').value, 10);
-  const weight = parseFloat($('edit-weight').value);
-  const price = parseFloat($('edit-price').value);
+  const gw = parseFloat($('edit-weight').value);
+  const sw = parseFloat($('edit-stone').value) || 0;
   if (!id) return showAlert('Missing record ID.', 'error');
   if (!name) return showAlert('Item name is required.', 'error');
   if (isNaN(qty) || qty < 1) return showAlert('Quantity must be at least 1.', 'error');
-  if (isNaN(weight) || weight <= 0) return showAlert('Weight must be greater than zero.', 'error');
-  if (isNaN(price) || price <= 0) return showAlert('Price must be greater than zero.', 'error');
+  if (isNaN(gw) || gw <= 0) return showAlert('Gross weight must be greater than zero.', 'error');
+  if (sw < 0) return showAlert('Stone weight cannot be negative.', 'error');
+  if (sw > gw) return showAlert('Stone weight cannot exceed gross weight.', 'error');
 
   try {
     let found = false;
@@ -739,8 +704,8 @@ window.saveStockEdit = function () {
       it.metal = $('edit-metal').value;
       it.carat = $('edit-carat').value.trim() || '-';
       it.qty = qty;
-      it.weight = String(weight);
-      it.price = String(price);
+      it.weight = String(gw);
+      it.stoneWt = String(sw);
       it.status = $('edit-status').value;
     });
     if (!found) return showAlert('Item not found.', 'error');
@@ -758,7 +723,9 @@ window.viewStock = function (id) {
   const metal = item.metal || 'Gold';
   const carat = item.carat && item.carat !== '-' ? item.carat : '—';
   const qty = qtyOf(item);
-  const wt = toNum(item.weight), price = toNum(item.price), rate = rateOf(item);
+  const gw = grossWt(item);
+  const sw = stoneWt(item);
+  const nw = netWt(item);
   const status = item.status || 'In Stock';
   const sid = escapeHtml(id);
 
@@ -773,11 +740,11 @@ window.viewStock = function (id) {
     <div class="detail-grid">
       <div class="detail-item"><div class="detail-item-label">Status</div><div class="detail-item-value"><span class="badge ${statusClass(status)}">${escapeHtml(status)}</span></div></div>
       <div class="detail-item"><div class="detail-item-label">Qty (pcs)</div><div class="detail-item-value">${qty}</div></div>
-      <div class="detail-item"><div class="detail-item-label">Weight / pc</div><div class="detail-item-value">${wt.toFixed(3)} g</div></div>
-      <div class="detail-item"><div class="detail-item-label">Total Weight</div><div class="detail-item-value">${(wt * qty).toFixed(3)} g</div></div>
-      <div class="detail-item"><div class="detail-item-label">Price / pc</div><div class="detail-item-value">${fmt(price)}</div></div>
-      <div class="detail-item"><div class="detail-item-label">Total Price</div><div class="detail-item-value" style="color:var(--gold);">${fmt(price * qty)}</div></div>
-      <div class="detail-item" style="grid-column:span 2;"><div class="detail-item-label">Rate / g</div><div class="detail-item-value">${rate > 0 ? fmt(rate) : '—'}</div></div>
+      <div class="detail-item"><div class="detail-item-label">Gross Wt / pc</div><div class="detail-item-value">${gw.toFixed(3)} g</div></div>
+      <div class="detail-item"><div class="detail-item-label">Stone Wt / pc</div><div class="detail-item-value">${sw > 0 ? sw.toFixed(3) + ' g' : '—'}</div></div>
+      <div class="detail-item"><div class="detail-item-label">Net Wt / pc</div><div class="detail-item-value">${nw.toFixed(3)} g</div></div>
+      <div class="detail-item"><div class="detail-item-label">Total Net Wt</div><div class="detail-item-value" style="color:var(--gold);">${(nw * qty).toFixed(3)} g</div></div>
+      <div class="detail-item" style="grid-column:span 2;"><div class="detail-item-label">Total Gross Wt</div><div class="detail-item-value">${(gw * qty).toFixed(3)} g</div></div>
     </div>`;
 
   $('view-actions').innerHTML = `
@@ -810,8 +777,13 @@ window.duplicateStock = function (id) {
   let created;
   try {
     created = addStockRecord({
-      item: item.item + ' (Copy)', metal: item.metal || 'Gold', carat: item.carat || '-',
-      qty: qty, weight: item.weight, price: item.price, status: 'In Stock'
+      item: item.item + ' (Copy)',
+      metal: item.metal || 'Gold',
+      carat: item.carat || '-',
+      qty: qty,
+      weight: item.weight,
+      stoneWt: item.stoneWt != null ? String(stoneWt(item)) : '0',
+      status: 'In Stock'
     });
   } catch (err) { return showAlert('Duplicate failed: ' + (err.message || err), 'error'); }
   if (!created) return showAlert('Duplicate could not be saved.', 'error');
@@ -837,13 +809,13 @@ window.exportCSV = function () {
   const items = getItems().filter(it => ids.has(it.id));
   if (!items.length) return showAlert('No items to export.', 'info');
 
-  const rows = [['ID', 'Name', 'Metal', 'Carat', 'Qty', 'Weight/pc (g)', 'Total Wt (g)', 'Rate/g', 'Price/pc (₹)', 'Total Price (₹)', 'Status']];
+  const rows = [['ID', 'Name', 'Metal', 'Purity', 'Qty', 'Gross Wt/pc (g)', 'Stone Wt/pc (g)', 'Net Wt/pc (g)', 'Total Gross (g)', 'Total Net (g)', 'Status']];
   items.forEach(it => {
     const qty = qtyOf(it);
-    const w = toNum(it.weight), p = toNum(it.price);
+    const gw = grossWt(it), sw = stoneWt(it), nw = netWt(it);
     rows.push([it.id || '', it.item || '', it.metal || 'Gold', it.carat || '-', qty,
-      w.toFixed(3), (w * qty).toFixed(3), w > 0 ? (p / w).toFixed(2) : '0',
-      p.toFixed(2), (p * qty).toFixed(2), it.status || 'In Stock']);
+      gw.toFixed(3), sw.toFixed(3), nw.toFixed(3),
+      (gw * qty).toFixed(3), (nw * qty).toFixed(3), it.status || 'In Stock']);
   });
 
   const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\r\n');
@@ -865,23 +837,28 @@ window.printStockList = function () {
 
   const byId = {};
   getItems().forEach(it => byId[it.id] = it);
-  let totalValue = 0, totalWeight = 0, totalPieces = 0;
+  let totalNetWt = 0, totalGrossWt = 0, totalPieces = 0;
 
   $('print-table').querySelector('tbody').innerHTML = rows.map((row, i) => {
     const it = byId[row.dataset.id];
     if (!it) return '';
     const qty = qtyOf(it);
-    const w = toNum(it.weight), p = toNum(it.price);
-    const totalW = w * qty, totalP = p * qty;
-    const rate = w > 0 ? p / w : 0;
-    totalValue += totalP; totalWeight += totalW; totalPieces += qty;
-    return `<tr><td>${i + 1}</td><td>${escapeHtml(it.item)}</td><td class="num">${qty}</td>
-      <td>${escapeHtml(it.metal || 'Gold')}</td><td>${escapeHtml(it.carat || '-')}</td>
-      <td class="num">${totalW.toFixed(3)} g</td><td class="num">${rate > 0 ? fmt(rate) : '—'}</td>
-      <td class="num">${fmt(totalP)}</td><td>${escapeHtml(it.status || 'In Stock')}</td></tr>`;
+    const gw = grossWt(it), sw = stoneWt(it), nw = netWt(it);
+    totalNetWt += nw * qty; totalGrossWt += gw * qty; totalPieces += qty;
+    return `<tr>
+      <td>${i + 1}</td>
+      <td>${escapeHtml(it.item)}</td>
+      <td class="num">${qty}</td>
+      <td>${escapeHtml(it.metal || 'Gold')}</td>
+      <td>${escapeHtml(it.carat || '-')}</td>
+      <td class="num">${gw.toFixed(3)} g</td>
+      <td class="num">${sw > 0 ? sw.toFixed(3) + ' g' : '—'}</td>
+      <td class="num">${nw.toFixed(3)} g</td>
+      <td>${escapeHtml(it.status || 'In Stock')}</td>
+    </tr>`;
   }).join('');
 
-  $('print-totals').innerText = `Total: ${totalPieces} pcs across ${rows.length} item${rows.length === 1 ? '' : 's'} · ${totalWeight.toFixed(3)} g · ${fmt(totalValue)}`;
+  $('print-totals').innerText = `Total: ${totalPieces} pc${totalPieces === 1 ? '' : 's'} across ${rows.length} item${rows.length === 1 ? '' : 's'} · Gross ${totalGrossWt.toFixed(3)} g · Net ${totalNetWt.toFixed(3)} g`;
   const now = new Date();
   $('print-date').innerText = now.toLocaleDateString('en-GB') + ' ' + now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
 
@@ -894,25 +871,21 @@ window.addEventListener('afterprint', () => { $('print-area').style.display = 'n
 /* ── Init ── */
 document.addEventListener('DOMContentLoaded', () => {
   ensureIds();
-  onAddMetalChange();       // builds carats AND fills rate from settings
+  onAddMetalChange();
 
   // Add form
   $('btn-save-stock').addEventListener('click', addStock);
   $('btn-clear-form').addEventListener('click', clearAddForm);
   $('stk-metal').addEventListener('change', onAddMetalChange);
-  $('stk-carat').addEventListener('change', fillAddRate);
-  $('stk-weight').addEventListener('input', onAddWeightInput);
-  $('stk-rate').addEventListener('input', onAddRateInput);
-  $('stk-price').addEventListener('input', onAddPriceInput);
+  $('stk-carat').addEventListener('change', updateQtyPreview);
+  $('stk-weight').addEventListener('input', updateQtyPreview);
+  $('stk-stone').addEventListener('input', updateQtyPreview);
   $('stk-qty').addEventListener('input', updateQtyPreview);
   document.querySelectorAll('.add-stock-form input').forEach(inp =>
     inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addStock(); } }));
 
-  // Edit modal sync
+  // Edit modal
   $('edit-metal').addEventListener('change', onEditMetalChange);
-  $('edit-weight').addEventListener('input', onEditWeightInput);
-  $('edit-rate').addEventListener('input', onEditRateInput);
-  $('edit-price').addEventListener('input', onEditPriceInput);
 
   // Filters
   let timer;
@@ -922,7 +895,7 @@ document.addEventListener('DOMContentLoaded', () => {
   $('btn-csv').addEventListener('click', exportCSV);
   $('btn-print').addEventListener('click', printStockList);
 
-  // Table: sort + row actions
+  // Table
   document.querySelectorAll('#stock-table th[data-sort]').forEach(th =>
     th.addEventListener('click', () => sortBy(th.dataset.sort)));
   $('select-all').addEventListener('change', toggleSelectAll);

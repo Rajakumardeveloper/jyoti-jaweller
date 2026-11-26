@@ -8,7 +8,6 @@
   <link rel="stylesheet" href="css/layout.css" />
 
   <style>
-    /* --- PREMIUM SETTINGS LAYOUT --- */
     .settings-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -25,7 +24,6 @@
       margin-bottom: 24px;
     }
 
-    /* Full-width cards inside the 2-col grid */
     .span-2 { grid-column: 1 / -1; }
 
     .settings-card-header {
@@ -56,9 +54,7 @@
       margin: 0;
     }
 
-    .form-group {
-      margin-bottom: 1.2rem;
-    }
+    .form-group { margin-bottom: 1.2rem; }
 
     .form-group label {
       font-size: 0.8rem;
@@ -90,7 +86,6 @@
       box-shadow: 0 0 0 4px rgba(213, 166, 60, 0.1);
     }
 
-    /* Metal Rates Grid */
     .metal-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -102,9 +97,6 @@
       gap: 15px;
     }
 
-    /* ═══════════════════════════════════════════════
-       RATE MANAGEMENT SUB-SECTIONS
-       ═══════════════════════════════════════════════ */
     .rates-subsection {
       margin-top: 1.8rem;
       padding-top: 1.5rem;
@@ -141,61 +133,6 @@
       letter-spacing: 0.05em;
     }
 
-    /* Tunch table */
-    .tunch-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.85rem;
-      margin-top: 0.5rem;
-    }
-    .tunch-table th {
-      text-align: left;
-      padding: 6px 8px 10px;
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      color: #5d6f88;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      border-bottom: 1px solid #eaedf2;
-    }
-    .tunch-table td {
-      padding: 6px 4px;
-      vertical-align: middle;
-    }
-    .tunch-table td:first-child { width: 30%; padding-left: 8px; }
-    .tunch-table td input {
-      width: 100%;
-      padding: 9px 10px;
-      border: 2px solid #eaedf2;
-      border-radius: 8px;
-      font-family: var(--font-body);
-      font-size: 13px;
-      background: var(--soft-grey);
-      color: var(--navy);
-      box-sizing: border-box;
-      transition: all 0.2s;
-    }
-    .tunch-table td input:focus {
-      outline: none;
-      border-color: var(--gold);
-      background: white;
-      box-shadow: 0 0 0 3px rgba(213, 166, 60, 0.1);
-    }
-    .tunch-label {
-      font-weight: 700;
-      color: var(--navy);
-      font-size: 0.88rem;
-      white-space: nowrap;
-    }
-    .tunch-label small {
-      display: block;
-      font-size: 0.68rem;
-      color: #8a9bb0;
-      font-weight: 500;
-      margin-top: 2px;
-    }
-
-    /* Responsive */
     @media (max-width: 1024px) {
       .settings-grid { grid-template-columns: 1fr; }
     }
@@ -204,7 +141,6 @@
     }
     @media (max-width: 500px) {
       .metal-grid, .metal-grid-3 { grid-template-columns: 1fr; }
-      .tunch-table td:first-child { width: 40%; }
     }
   </style>
 </head>
@@ -234,14 +170,14 @@
       <div class="settings-grid">
 
         <!-- ═══════════════════════════════════════════════
-             RATES CARD — FULL WIDTH, ALL PURITIES
+             RATES CARD — GOLD & SILVER PURITY ONLY
              ═══════════════════════════════════════════════ -->
         <div class="settings-card span-2">
           <div class="settings-card-header">
             <i class="fas fa-gem"></i>
             <h3>Jewellery Rate Management</h3>
           </div>
-          <p style="font-size:0.85rem; color:#6b7b94; margin: -0.5rem 0 1.5rem;">Set every purity rate. These are auto-filled in the Invoice Maker when you pick a purity. Rates are per gram unless marked otherwise.</p>
+          <p style="font-size:0.85rem; color:#6b7b94; margin: -0.5rem 0 1.5rem;">Set your daily rates per purity. These are auto-filled in the Invoice Maker when you pick a purity.</p>
 
           <!-- ── GOLD RATES ── -->
           <div class="rates-subsection">
@@ -277,79 +213,21 @@
             </div>
           </div>
 
-          <!-- ── SILVER 999 ── -->
+          <!-- ── SILVER RATES ── -->
           <div class="rates-subsection">
             <div class="rates-subsection-title">
-              <i class="fas fa-ring"></i> Silver 999
+              <i class="fas fa-ring"></i> Silver Rates
               <span class="tag">₹ / gram</span>
             </div>
             <div class="metal-grid">
               <div class="form-group">
-                <label>Silver 999 Rate</label>
+                <label>Silver 999 (Fine Silver)</label>
                 <input type="number" id="rate-silver999" class="form-control" step="0.01" min="0" />
               </div>
-            </div>
-          </div>
-
-          <!-- ── SILVER ORNAMENTS ── -->
-          <div class="rates-subsection">
-            <div class="rates-subsection-title">
-              <i class="fas fa-ring"></i> Silver Ornaments
-              <span class="tag">₹ / gram</span>
-            </div>
-            <div class="metal-grid">
               <div class="form-group">
                 <label>Silver Ornament 999</label>
                 <input type="number" id="rate-silver-orn-999" class="form-control" step="0.01" min="0" />
               </div>
-              <div class="form-group">
-                <label>Silver Ornament 50T</label>
-                <input type="number" id="rate-silver-orn-50t" class="form-control" step="0.01" min="0" />
-              </div>
-            </div>
-
-            <div style="margin-top: 1.2rem;">
-              <div style="font-size: 0.72rem; text-transform: uppercase; font-weight: 700; color: #5d6f88; letter-spacing: 0.05em; margin-bottom: 0.6rem;">Tunch-wise Rate + Wastage</div>
-              <table class="tunch-table">
-                <thead>
-                  <tr>
-                    <th>Tunch</th>
-                    <th>Rate / gram (₹)</th>
-                    <th>Wastage (%)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><span class="tunch-label">Tunch 50</span></td>
-                    <td><input type="number" id="rate-tunch-50" step="0.01" min="0" placeholder="0" /></td>
-                    <td><input type="number" id="wastage-tunch-50" step="0.1" min="0" placeholder="0" /></td>
-                  </tr>
-                  <tr>
-                    <td><span class="tunch-label">Tunch 60</span></td>
-                    <td><input type="number" id="rate-tunch-60" step="0.01" min="0" placeholder="0" /></td>
-                    <td><input type="number" id="wastage-tunch-60" step="0.1" min="0" placeholder="0" /></td>
-                  </tr>
-                  <tr>
-                    <td><span class="tunch-label">Tunch 70</span></td>
-                    <td><input type="number" id="rate-tunch-70" step="0.01" min="0" placeholder="0" /></td>
-                    <td><input type="number" id="wastage-tunch-70" step="0.1" min="0" placeholder="0" /></td>
-                  </tr>
-                  <tr>
-                    <td><span class="tunch-label">Tunch 80</span></td>
-                    <td><input type="number" id="rate-tunch-80" step="0.01" min="0" placeholder="0" /></td>
-                    <td><input type="number" id="wastage-tunch-80" step="0.1" min="0" placeholder="0" /></td>
-                  </tr>
-                  <tr>
-                    <td><span class="tunch-label">Tunch 92.5<small>fine silver</small></span></td>
-                    <td><input type="number" id="rate-tunch-925" step="0.01" min="0" placeholder="0" /></td>
-                    <td><input type="number" id="wastage-tunch-925" step="0.1" min="0" placeholder="0" /></td>
-                  </tr>
-                </tbody>
-              </table>
-              <p style="font-size: 0.75rem; color: #8a9bb0; margin: 0.7rem 0 0;">
-                <i class="fas fa-info-circle"></i>
-                Effective invoice rate = Rate × (1 + Wastage% / 100)
-              </p>
             </div>
           </div>
 
@@ -456,7 +334,7 @@
       document.getElementById('set-phone').value = settings.phone || "9939332968";
       document.getElementById('set-address').value = settings.address || "Soni Gali, Sasamusa, Gopalganj, Bihar";
 
-      // Gold — prefer rateConfig, fallback to metalPrices, then defaults
+      // Gold
       const gold = rc.goldOrnaments || {};
       document.getElementById('rate-24k').value = gold['24K'] ?? rates['24K'] ?? 6200;
       document.getElementById('rate-22k').value = gold['22K'] ?? rates['22K'] ?? 5800;
@@ -465,25 +343,9 @@
       document.getElementById('rate-14k').value = gold['14K'] ?? rates['14K'] ?? 3700;
       document.getElementById('rate-9k').value  = gold['9K']  ?? rates['9K']  ?? 2400;
 
-      // Silver 999
+      // Silver
       document.getElementById('rate-silver999').value = rc.silver999?.rate ?? rates['Silver 999'] ?? 75;
-
-      // Silver Ornaments
-      const so = rc.silverOrnaments || {};
-      document.getElementById('rate-silver-orn-999').value = so['999']?.rate ?? rates['Silver 999'] ?? 75;
-      document.getElementById('rate-silver-orn-50t').value = so['50T']?.rate ?? 0;
-
-      const tunch = so.tunch || {};
-      document.getElementById('rate-tunch-50').value = tunch['50']?.rate ?? 0;
-      document.getElementById('wastage-tunch-50').value = tunch['50']?.wastage ?? 0;
-      document.getElementById('rate-tunch-60').value = tunch['60']?.rate ?? 0;
-      document.getElementById('wastage-tunch-60').value = tunch['60']?.wastage ?? 0;
-      document.getElementById('rate-tunch-70').value = tunch['70']?.rate ?? 0;
-      document.getElementById('wastage-tunch-70').value = tunch['70']?.wastage ?? 0;
-      document.getElementById('rate-tunch-80').value = tunch['80']?.rate ?? (rates['Silver Ornaments'] || 0);
-      document.getElementById('wastage-tunch-80').value = tunch['80']?.wastage ?? 0;
-      document.getElementById('rate-tunch-925').value = tunch['92.5']?.rate ?? 0;
-      document.getElementById('wastage-tunch-925').value = tunch['92.5']?.wastage ?? 0;
+      document.getElementById('rate-silver-orn-999').value = rc.silverOrnaments?.['999']?.rate ?? rates['Silver 999'] ?? 75;
 
       // Gems
       document.getElementById('rate-gems-ordinary').value = rc.gems?.ordinary?.rate ?? 0;
@@ -506,17 +368,14 @@
 
         const silver999Rate = num('rate-silver999');
         const silverOrn999Rate = num('rate-silver-orn-999');
-        const silverOrn50tRate = num('rate-silver-orn-50t');
-
-        const tunchRates = {
-          '50':   { rate: num('rate-tunch-50'),   wastage: num('wastage-tunch-50') },
-          '60':   { rate: num('rate-tunch-60'),   wastage: num('wastage-tunch-60') },
-          '70':   { rate: num('rate-tunch-70'),   wastage: num('wastage-tunch-70') },
-          '80':   { rate: num('rate-tunch-80'),   wastage: num('wastage-tunch-80') },
-          '92.5': { rate: num('rate-tunch-925'),  wastage: num('wastage-tunch-925') }
-        };
-
         const gemsRate = num('rate-gems-ordinary');
+
+        /* Preserve any existing tunch / 50T data in the DB so old invoices
+           that still reference those keys don't lose their rates.
+           The UI no longer exposes tunch — but the underlying data stays. */
+        const existingSo = (rc.silverOrnaments) || {};
+        const existingTunch = existingSo.tunch || {};
+        const existing50T = existingSo['50T'] || { rate: 0 };
 
         const updatedSettings = {
           businessName: document.getElementById('set-name').value,
@@ -524,8 +383,7 @@
           phone: document.getElementById('set-phone').value,
           address: document.getElementById('set-address').value,
 
-          // Legacy flat map — kept in sync so any code that still reads
-          // `metalPrices` continues to see fresh values
+          // Legacy flat map — kept in sync for any code still reading metalPrices
           metalPrices: {
             '24K': goldRates['24K'],
             '22K': goldRates['22K'],
@@ -545,8 +403,9 @@
 
             silverOrnaments: {
               '999': { rate: silverOrn999Rate },
-              '50T': { rate: silverOrn50tRate },
-              tunch: tunchRates
+              // Legacy keys preserved — not exposed in UI but kept for old invoices
+              '50T': existing50T,
+              tunch: existingTunch
             },
 
             goldOrnaments: goldRates,
